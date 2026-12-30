@@ -1,25 +1,46 @@
-import { useEffect, useState } from "react";
-import api from "./services/api";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate
+} from "react-router-dom";
+
+import Login from "./pages/Login/Login";
+import Register from "./pages/Register/Register";
+import Profile from "./pages/Profile/Profile";
 
 function App() {
-  const [status, setStatus] = useState("Connecting...");
-
-  useEffect(() => {
-    api.get("/health")
-      .then((response) => {
-        setStatus(response.data.status);
-      })
-      .catch(() => {
-        setStatus("Backend connection failed");
-      });
-  }, []);
-
   return (
-    <main>
-      <h1>PathWeaver</h1>
-      <p>Explore your future after TY BSc IT.</p>
-      <p>Backend status: {status}</p>
-    </main>
+    <BrowserRouter>
+      <Routes>
+
+        <Route
+          path="/"
+          element={<Navigate to="/login" replace />}
+        />
+
+        <Route
+          path="/login"
+          element={<Login />}
+        />
+
+        <Route
+          path="/register"
+          element={<Register />}
+        />
+
+        <Route
+          path="/profile"
+          element={<Profile />}
+        />
+
+        <Route
+          path="/dashboard"
+          element={<Navigate to="/profile" replace />}
+        />
+
+      </Routes>
+    </BrowserRouter>
   );
 }
 

@@ -5,14 +5,28 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.db.session import get_db
+from app.api.pathways import router as pathways_router
 
+from app.api.colleges import router as colleges_router
+from app.api.college_courses import router as college_courses_router
+
+from app.api.compare_colleges import router as compare_colleges_router
+from app.api.exams import router as exams_router
+
+from app.api.profiles import router as profiles_router
 
 app = FastAPI(
     title="PathWeaver API",
     description="Education and Career Pathway Guidance Platform",
-    version="1.0.0"
+    version="1.0.0",
+    
 )
-
+app.include_router(pathways_router)
+app.include_router(colleges_router)
+app.include_router(college_courses_router)
+app.include_router(compare_colleges_router)
+app.include_router(exams_router)
+app.include_router(profiles_router)
 
 # CORS configuration
 
