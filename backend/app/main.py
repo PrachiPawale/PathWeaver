@@ -14,6 +14,7 @@ from app.api.compare_colleges import router as compare_colleges_router
 from app.api.exams import router as exams_router
 
 from app.api.profiles import router as profiles_router
+from app.api.saved_options import router as saved_options_router
 
 app = FastAPI(
     title="PathWeaver API",
@@ -27,6 +28,7 @@ app.include_router(college_courses_router)
 app.include_router(compare_colleges_router)
 app.include_router(exams_router)
 app.include_router(profiles_router)
+app.include_router(saved_options_router)
 
 # CORS configuration
 

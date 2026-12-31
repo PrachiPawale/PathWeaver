@@ -2,8 +2,8 @@ from sqlalchemy import (
     Column,
     String,
     Text,
-    Integer,
     Numeric,
+    Integer,
     DateTime,
     ForeignKey
 )
@@ -21,45 +21,34 @@ class CollegeCourse(Base):
 
     college_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("colleges.id", ondelete="CASCADE"),
+        ForeignKey("colleges.id"),
         nullable=False
     )
 
     course_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("courses.id", ondelete="CASCADE"),
+        ForeignKey("courses.id"),
         nullable=False
     )
 
-    academic_year = Column(String(20), nullable=False)
+    academic_year = Column(String, nullable=False)
 
-    duration_years = Column(Numeric(3, 1), nullable=True)
+    duration_years = Column(Numeric, nullable=True)
 
-    annual_fees = Column(Numeric(12, 2), nullable=True)
-    total_fees = Column(Numeric(12, 2), nullable=True)
+    annual_fees = Column(Numeric, nullable=True)
+    total_fees = Column(Numeric, nullable=True)
 
     eligibility = Column(Text, nullable=True)
 
     intake_capacity = Column(Integer, nullable=True)
 
-    verification_status = Column(
-        String(30),
-        default="pending"
-    )
+    verification_status = Column(String, nullable=True)
 
     source_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("sources.id", ondelete="SET NULL"),
+        ForeignKey("sources.id"),
         nullable=True
     )
 
-    created_at = Column(
-        DateTime(timezone=True),
-        server_default=func.now()
-    )
-
-    updated_at = Column(
-        DateTime(timezone=True),
-        server_default=func.now(),
-        onupdate=func.now()
-    )
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), server_default=func.now())

@@ -1,0 +1,286 @@
+.pathway-map-page {
+    padding: 30px;
+    max-width: 1400px;
+    margin: auto;
+    color: #172033;
+}
+
+.pathway-map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.map-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #6655d9;
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.pathway-map-header h1 {
+    font-size: 28px;
+    margin: 0 0 8px;
+}
+
+.pathway-map-header p {
+    color: #81899a;
+    font-size: 14px;
+}
+
+.map-header-icon {
+    color: #6655d9;
+    background: #eeeaff;
+    padding: 17px;
+    border-radius: 15px;
+}
+
+.map-information {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    background: white;
+    border: 1px solid #e9ebf2;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.map-information div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    color: #6e778b;
+}
+
+.map-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ff8a3d;
+}
+
+.map-line {
+    width: 28px;
+    height: 3px;
+    background: #ff8a3d;
+}
+
+.pathway-flow-container {
+    height: 510px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #080d20;
+    border: 1px solid #222d49;
+}
+
+.pathway-flow-node {
+    width: 235px;
+    min-height: 125px;
+    display: flex;
+    gap: 12px;
+    padding: 17px;
+    border-radius: 12px;
+    background: #17213a;
+    border: 1px solid #394764;
+    color: white;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.pathway-flow-node.start-node {
+    border: 1px solid #ff8a3d;
+    background: #30243a;
+}
+
+.flow-node-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: rgba(255, 138, 61, 0.15);
+    color: #ff9d5e;
+}
+
+.flow-node-type {
+    color: #ff9d5e;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.pathway-flow-node h3 {
+    font-size: 14px;
+    margin: 7px 0;
+    color: white;
+}
+
+.pathway-flow-node p {
+    color: #aab5ca;
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.pathway-flow-node .react-flow__handle {
+    background: #ff8a3d;
+    border: 2px solid #080d20;
+    width: 9px;
+    height: 9px;
+}
+
+.pathway-map-loading {
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #6655d9;
+}
+
+.map-spinner {
+    animation: map-spin 1s linear infinite;
+}
+
+@keyframes map-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.pathway-map-error,
+.map-no-steps {
+    padding: 50px;
+    text-align: center;
+    color: #bd3434;
+}
+
+.map-no-steps {
+    color: #aab5ca;
+}
+
+.step-details-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    border: 1px solid #e9ebf2;
+    padding: 22px;
+    margin-top: 20px;
+    border-radius: 12px;
+}
+
+.step-details-label {
+    color: #6655d9;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.step-details-panel h2 {
+    font-size: 19px;
+    margin: 8px 0;
+}
+
+.step-details-panel p {
+    color: #778096;
+    font-size: 13px;
+}
+
+.step-type-badge {
+    display: inline-block;
+    background: #eeeaff;
+    color: #6655d9;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.step-details-panel button {
+    border: none;
+    background: #eeeaff;
+    color: #6655d9;
+    padding: 10px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .pathway-map-page {
+        padding: 18px;
+    }
+
+    .map-information {
+        flex-wrap: wrap;
+        gap: 13px;
+    }
+
+    .pathway-flow-container {
+        height: 450px;
+    }
+
+    .step-details-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* Save Pathway Button */
+
+.pathway-save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 18px;
+    padding: 11px 20px;
+    border: 1px solid #ff8a3d;
+    border-radius: 9px;
+    background: #ff8a3d;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pathway-save-button:hover:not(:disabled) {
+    background: #f47726;
+    border-color: #f47726;
+    transform: translateY(-1px);
+}
+
+.pathway-save-button.saved {
+    background: #123b2d;
+    border-color: #23865c;
+    color: #75e0ad;
+    cursor: default;
+}
+
+.pathway-save-button:disabled {
+    opacity: 0.85;
+    cursor: not-allowed;
+}
+
+.pathway-save-message {
+    margin-top: 9px;
+    color: #75e0ad;
+    font-size: 13px;
+}
+
+.pathway-map-header .map-spinner {
+    animation: pathway-spin 1s linear infinite;
+}
+
+@keyframes pathway-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
